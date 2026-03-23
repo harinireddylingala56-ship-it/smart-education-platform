@@ -1,0 +1,250 @@
+#particles-js {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    top: 0;
+    left: 0;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)),
+        url('images/tech-bacground.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    color: white;
+}
+
+.login-box {
+    width: 300px;
+    margin: 150px auto;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.85);
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.login-box input,
+.login-box select {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border: none;
+    border-radius: 5px;
+}
+
+.login-box button {
+    padding: 10px 20px;
+    background: #00ffcc;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 15px 30px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 24px;
+}
+
+header img {
+    width: 50px;
+    margin-right: 15px;
+}
+
+header button {
+    padding: 8px 15px;
+    background: #00ffcc;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+nav ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 10px 0;
+    margin: 0;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+nav ul li {
+    margin: 0 20px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+nav ul li:hover {
+    color: #00ffcc;
+}
+
+main {
+    padding: 30px;
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section h2 {
+    margin-top: 0;
+}
+
+/* Code Editor Styling */
+textarea {
+    width: 100%;
+    height: 150px;
+    padding: 10px;
+    border-radius: 5px;
+    background: rgba(30, 30, 30, 0.9);
+    color: white;
+    border: none;
+    font-family: monospace;
+}
+
+button {
+    margin-top: 10px;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.8);
+    position: relative;
+}
+
+p,
+li {
+    line-height: 1.6;
+}
+
+ul {
+    padding-left: 20px;
+}
+
+#compiler a {
+    color: #00ffcc;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#compiler a:hover {
+    text-decoration: underline;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #444;
+    margin-bottom: 20px;
+}
+
+#progressFill {
+    height: 10px;
+    width: 30%;
+    background: #00ff88;
+}
+
+.topic-grid button {
+    margin: 8px;
+    padding: 10px;
+    background: #1f2a40;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #444;
+    margin: 10px 0;
+    border-radius: 5px;
+}
+
+#progressFill {
+    height: 100%;
+    width: 0%;
+    background: #00ff9d;
+    border-radius: 5px;
+    transition: 0.5s;
+}
+
+.code-animation-box {
+    background: #111;
+    color: #00ff9d;
+    padding: 20px;
+    min-height: 120px;
+    border-radius: 8px;
+    font-family: monospace;
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+.code-line {
+    opacity: 0;
+    animation: fadeIn 0.6s forwards;
+}
+
+.step {
+    opacity: 0;
+    animation: fadeIn 0.6s forwards;
+    margin-bottom: 6px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.dashboard-box {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 20px;
+    border-radius: 10px;
+    max-width: 400px;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #444;
+    border-radius: 10px;
+    margin: 10px 0;
+}
+
+#dashboardProgress {
+    height: 100%;
+    width: 0%;
+    background: #00ff9d;
+    border-radius: 10px;
+}
+
+#doubtText {
+    width: 100%;
+    max-width: 500px;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+}

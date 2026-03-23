@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Smart Education Platform</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+    <div id="particles-js"></div>
+    <!-- LOGIN PAGE -->
+    <div id="loginPage" class="login-box">
+        <h2>Enter Student Details</h2>
+        <input type="text" id="name" placeholder="Enter Name">
+
+        <select id="year">
+            <option value="">Select Year</option>
+            <option>1st Year</option>
+            <option>2nd Year</option>
+            <option>3rd Year</option>
+            <option>4th Year</option>
+        </select>
+
+        <select id="branch">
+            <option value="">Select Branch</option>
+            <option>CSE</option>
+            <option>ECE</option>
+            <option>EEE</option>
+            <option>MECH</option>
+            <option>CIVIL</option>
+        </select>
+
+        <button onclick="login()">Enter Platform</button>
+        <p id="loginSuccess" style="color: lightgreen;"></p>
+        <p id="loginError"></p>
+    </div>
+
+    <!-- PLATFORM -->
+    <div id="platform" style="display:none;">
+
+        <!-- HEADER -->
+        <header>
+            <div class="logo-section">
+                <img src="https://cdn-icons-png.flaticon.com/512/2721/2721279.png">
+                <h1>Smart Education Platform</h1>
+            </div>
+            <button onclick="logout()">Logout</button>
+        </header>
+
+        <!-- MAIN -->
+        <main>
+
+            <!-- NAVIGATION BAR -->
+            <nav>
+                <ul>
+                    <li onclick="showSection('home')">Home</li>
+                    <li onclick="showDashboard()">Dashboard</li>
+                    <li onclick="showSection('courses')">Courses</li>
+                    <li onclick="showSection('compiler')">Code Compiler</li>
+                    <li onclick="showSection('interview')">Interview Questions</li>
+                    <li onclick="showSection('gate')">GATE Questions</li>
+                    <li onclick="showSection('doubts')">Doubts</li>
+                    <li onclick="showSection('adminDoubts')">Admin Panel</li>
+                </ul>
+            </nav>
+
+            <!-- HOME SECTION -->
+            <section id="home" class="content-section">
+                <h2>About Smart Education Platform</h2>
+                <p>
+                    Welcome to the Smart Education Platform, your one-stop solution to learn
+                    programming, data structures, algorithms, and prepare for interviews and
+                    competitive exams like GATE.
+                </p>
+
+                <h3>Our Specializations:</h3>
+                <ul>
+                    <li>C Programming from basics to advanced</li>
+                    <li>Python programming and scripting</li>
+                    <li>Data Structures & Algorithms with animations</li>
+                    <li>Interview preparation questions & tips</li>
+                    <li>GATE exam focused questions and quizzes</li>
+                </ul>
+
+                <h3>NIRF Ranking History</h3>
+                <table border="1" cellpadding="8" cellspacing="0"
+                    style="width:100%; max-width:600px; border-collapse: collapse; color: white; background: rgba(0,0,0,0.7);">
+                    <thead>
+                        <tr>
+                            <th>Year</th>
+                            <th>Ranking</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>2023</td>
+                            <td>12</td>
+                        </tr>
+                        <tr>
+                            <td>2022</td>
+                            <td>15</td>
+                        </tr>
+                        <tr>
+                            <td>2021</td>
+                            <td>18</td>
+                        </tr>
+                        <tr>
+                            <td>2020</td>
+                            <td>20</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <h3>Placements</h3>
+                <p>
+                    Our students have been successfully placed in top tech companies with
+                    average package growth year-over-year. We offer dedicated placement
+                    training and mock interviews.
+                </p>
+                <ul>
+                    <li>2023: 95% placement with average package of ₹8 LPA</li>
+                    <li>2022: 90% placement with average package of ₹7 LPA</li>
+                    <li>2021: 88% placement with average package of ₹6 LPA</li>
+                </ul>
+            </section>
+            <section id="dashboard" class="content-section">
+
+                <h2>Student Dashboard</h2>
+
+                <h3 id="dashboardName"></h3>
+
+                <div class="dashboard-box">
+
+                    <p><b>Completed Topics:</b></p>
+                    <p id="completedCount">0</p>
+
+                    <p><b>Course Progress:</b></p>
+
+                    <div class="progress-bar">
+                        <div id="dashboardProgress"></div>
+                    </div>
+
+                    <p id="progressText"></p>
+
+                </div>
+
+            </section>
+            <!-- COURSES -->
+            <!-- COURSES MAIN -->
+            <section id="courses" class="content-section">
+
+                <h2>Available Courses</h2>
+
+                <div class="course-container">
+
+                    <div class="course-card" onclick="showSection('cCourse')">
+                        <h3>C Programming</h3>
+                        <p>Learn C from basics to advanced with examples.</p>
+                    </div>
+
+                    <div class="course-card" onclick="showSection('pythonCourse')">
+                        <h3>Python Programming</h3>
+                        <p>Master Python for automation and problem solving.</p>
+                    </div>
+
+                    <div class="course-card" onclick="showSection('dsCourse')">
+                        <h3>Data Structures</h3>
+                        <p>Understand arrays, stacks, queues, trees and more.</p>
+                    </div>
+
+                    <div class="course-card" onclick="showSection('algoCourse')">
+                        <h3>Algorithms</h3>
+                        <p>Learn searching, sorting and problem solving.</p>
+                    </div>
+
+                </div>
+
+            </section>
+            <section id="cCourse" class="content-section">
+
+                <h2>C Programming Course</h2>
+                <p>Select a topic to start learning:</p>
+
+                <div class="topic-grid">
+
+                    <button onclick="openTopic('c_intro')">1. Introduction to C</button>
+                    <button onclick="openTopic('c_variables')">2. Variables</button>
+                    <button onclick="openTopic('c_datatypes')">3. Data Types</button>
+                    <button onclick="openTopic('c_operators')">4. Operators</button>
+                    <button onclick="openTopic('c_if')">5. If Statements</button>
+                    <button onclick="openTopic('c_loops')">6. Loops</button>
+                    <button onclick="openTopic('c_arrays')">7. Arrays</button>
+                    <button onclick="openTopic('c_functions')">8. Functions</button>
+                    <button onclick="openTopic('c_pointers')">9. Pointers</button>
+                    <button onclick="openTopic('c_structures')">10. Structures</button>
+
+                </div>
+
+            </section>
+            <section id="pythonCourse" class="content-section">
+
+                <h2>Python Programming Course</h2>
+
+                <div class="topic-grid">
+
+                    <button onclick="openTopic('py_intro')">1. Introduction</button>
+                    <button onclick="openTopic('py_variables')">2. Variables</button>
+                    <button onclick="openTopic('py_datatypes')">3. Data Types</button>
+                    <button onclick="openTopic('py_operators')">4. Operators</button>
+                    <button onclick="openTopic('py_if')">5. If Statements</button>
+                    <button onclick="openTopic('py_loops')">6. Loops</button>
+                    <button onclick="openTopic('py_lists')">7. Lists</button>
+                    <button onclick="openTopic('py_dict')">8. Dictionaries</button>
+                    <button onclick="openTopic('py_functions')">9. Functions</button>
+                    <button onclick="openTopic('py_oop')">10. OOP in Python</button>
+
+                </div>
+
+            </section>
+            <section id="dsCourse" class="content-section">
+
+                <h2>Data Structures Course</h2>
+
+                <div class="topic-grid">
+
+                    <button onclick="openTopic('ds_intro')">1. Introduction</button>
+                    <button onclick="openTopic('ds_arrays')">2. Arrays</button>
+                    <button onclick="openTopic('ds_linkedlist')">3. Linked List</button>
+                    <button onclick="openTopic('ds_stack')">4. Stack</button>
+                    <button onclick="openTopic('ds_queue')">5. Queue</button>
+                    <button onclick="openTopic('ds_tree')">6. Trees</button>
+                    <button onclick="openTopic('ds_bst')">7. Binary Search Tree</button>
+                    <button onclick="openTopic('ds_heap')">8. Heap</button>
+                    <button onclick="openTopic('ds_graph')">9. Graph</button>
+                    <button onclick="openTopic('ds_hash')">10. Hash Table</button>
+
+                </div>
+
+            </section>
+            <section id="algoCourse" class="content-section">
+
+                <h2>Algorithms Course</h2>
+
+                <div class="topic-grid">
+
+                    <button onclick="openTopic('algo_intro')">1. Algorithm Basics</button>
+                    <button onclick="openTopic('algo_linear')">2. Linear Search</button>
+                    <button onclick="openTopic('algo_binary')">3. Binary Search</button>
+                    <button onclick="openTopic('algo_bubble')">4. Bubble Sort</button>
+                    <button onclick="openTopic('algo_selection')">5. Selection Sort</button>
+                    <button onclick="openTopic('algo_insertion')">6. Insertion Sort</button>
+                    <button onclick="openTopic('algo_merge')">7. Merge Sort</button>
+                    <button onclick="openTopic('algo_quick')">8. Quick Sort</button>
+                    <button onclick="openTopic('algo_greedy')">9. Greedy Algorithms</button>
+                    <button onclick="openTopic('algo_dp')">10. Dynamic Programming</button>
+
+                </div>
+
+            </section>
+            <section id="topicPage" class="content-section">
+
+                <button onclick="goBack()" style="margin-bottom:15px;">⬅ Back to Topics</button>
+                <div style="margin-bottom:15px;">
+                    <button onclick="prevTopic()">⬅ Previous</button>
+                    <button onclick="nextTopic()">Next ➡</button>
+                </div>
+                <h2 id="topicTitle">Topic Title</h2>
+                <!-- Progress Bar -->
+                <div class="progress-bar">
+                    <div id="progressFill"></div>
+                </div>
+
+                <p id="progressText"></p>
+                <h3>Topic Explanation</h3>
+                <p id="topicContent">
+                    Topic explanation will appear here.
+                </p>
+
+                <h3>Example Code</h3>
+
+                <textarea id="codeEditor">
+#include<stdio.h>
+int main(){
+printf("Hello World");
+}
+</textarea>
+
+                <button onclick="runCode()">Run Code</button>
+
+                <pre id="codeOutput"></pre>
+                <h3>Step-by-Step Code Execution</h3>
+
+                <div id="stepAnimation" class="code-animation-box"></div>
+
+                <button onclick="runStepAnimation()">Run Step Animation</button>
+                <h3>Video Explanation</h3>
+
+                <iframe id="topicVideo" width="100%" height="300" frameborder="0" allowfullscreen>
+                </iframe>
+                <h3>Quiz</h3>
+
+                <p id="quizQuestion"></p>
+
+                <button onclick="answerQuiz(true)">True</button>
+                <button onclick="answerQuiz(false)">False</button>
+
+                <p id="quizResult"></p>
+
+            </section>
+
+
+            <!-- COMPILER -->
+            <section id="compiler" class="content-section">
+                <h2>Online Code Compilers</h2>
+
+                <p>Select a language and open an online compiler:</p>
+
+                <ul>
+                    <li>
+                        🟢 C Compiler:
+                        <a href="https://www.onlinegdb.com/online_c_compiler" target="_blank">
+                            Open C Compiler
+                        </a>
+                    </li>
+
+                    <li>
+                        🐍 Python Compiler:
+                        <a href="https://www.onlinegdb.com/online_python_compiler" target="_blank">
+                            Open Python Compiler
+                        </a>
+                    </li>
+
+                    <li>
+                        ☕ Java Compiler:
+                        <a href="https://www.onlinegdb.com/online_java_compiler" target="_blank">
+                            Open Java Compiler
+                        </a>
+                    </li>
+
+                    <li>
+                        🌐 JavaScript Compiler:
+                        <a href="https://www.programiz.com/javascript/online-compiler" target="_blank">
+                            Open JavaScript Compiler
+                        </a>
+                    </li>
+
+                    <li>
+                        📊 Data Structures Practice:
+                        <a href="https://www.hackerrank.com/domains/data-structures" target="_blank">
+                            Practice Data Structures
+                        </a>
+                    </li>
+                </ul>
+
+                <hr>
+
+                <!-- Keep your existing simple compiler -->
+                <h3>Or Try Simple Code Area</h3>
+                <textarea id="codeArea" placeholder="Write code here..."></textarea>
+                <button onclick="runCode()">Run Code</button>
+                <pre id="output"></pre>
+            </section>
+            <!-- INTERVIEW QUESTIONS -->
+            <section id="interview" class="content-section">
+
+                <h2>Top 10 Programming Interview Questions with Answers</h2>
+
+                <ol>
+
+                    <li>
+                        <b>1. Reverse a String in C</b>
+                        <p><b>Answer:</b> Reverse a string by printing characters from last to first.</p>
+                        <pre>
+#include<stdio.h>
+#include<string.h>
+
+int main(){
+    char str[100];
+    printf("Enter string: ");
+    scanf("%s",str);
+
+    for(int i=strlen(str)-1;i>=0;i--){
+        printf("%c",str[i]);
+    }
+}
+</pre>
+                    </li>
+
+                    <li>
+                        <b>2. Check Palindrome Number</b>
+                        <p><b>Answer:</b> A palindrome number reads the same forward and backward.</p>
+                        <pre>
+#include<stdio.h>
+
+int main(){
+    int n,rev=0,r,temp;
+
+    printf("Enter number: ");
+    scanf("%d",&n);
+    temp=n;
+
+    while(n>0){
+        r=n%10;
+        rev=rev*10+r;
+        n/=10;
+    }
+
+    if(temp==rev)
+        printf("Palindrome");
+    else
+        printf("Not Palindrome");
+}
+</pre>
+                    </li>
+
+                    <li>
+                        <b>3. Find Largest Number in Array</b>
+                        <p><b>Answer:</b> Compare elements and keep track of the largest.</p>
+                        <pre>
+#include<stdio.h>
+
+int main(){
+    int arr[5]={10,25,5,40,30};
+    int max=arr[0];
+
+    for(int i=1;i<5;i++){
+        if(arr[i]>max)
+            max=arr[i];
+    }
+
+    printf("Largest number = %d",max);
+}
+</pre>
+                    </li>
+
+                    <li>
+                        <b>4. Check Prime Number</b>
+                        <p><b>Answer:</b> A prime number has only two factors: 1 and itself.</p>
+                        <pre>
+#include<stdio.h>
+
+int main(){
+    int n,i,flag=0;
+
+    printf("Enter number: ");
+    scanf("%d",&n);
+
+    for(i=2;i<=n/2;i++){
+        if(n%i==0){
+            flag=1;
+            break;
+        }
+    }
+
+    if(flag==0)
+        printf("Prime Number");
+    else
+        printf("Not Prime");
+}
+</pre>
+                    </li>
+
+                    <li>
+                        <b>5. Factorial using Recursion</b>
+                        <p><b>Answer:</b> Factorial of n = n × (n-1) × (n-2) ... × 1.</p>
+                        <pre>
+#include<stdio.h>
+
+int fact(int n){
+    if(n==0)
+        return 1;
+    else
+        return n*fact(n-1);
+}
+
+int main(){
+    int n=5;
+    printf("Factorial = %d",fact(n));
+}
+</pre>
+                    </li>
+
+                    <li>
+                        <b>6. Reverse Linked List (Concept)</b>
+                        <p><b>Answer:</b> Reverse the direction of pointers in the linked list.</p>
+                        <pre>
+Node* reverse(Node* head){
+    Node *prev=NULL,*next=NULL;
+
+    while(head!=NULL){
+        next=head->next;
+        head->next=prev;
+        prev=head;
+        head=next;
+    }
+
+    return prev;
+}
+</pre>
+                    </li>
+
+                    <li>
+                        <b>7. Binary Search Algorithm</b>
+                        <p><b>Answer:</b> Works on sorted arrays and repeatedly divides the search range.</p>
+                        <pre>
+#include<stdio.h>
+
+int main(){
+    int arr[]={1,2,3,4,5,6,7};
+    int low=0,high=6,mid,key=4;
+
+    while(low<=high){
+        mid=(low+high)/2;
+
+        if(arr[mid]==key){
+            printf("Element Found");
+            return 0;
+        }
+        else if(arr[mid]<key)
+            low=mid+1;
+        else
+            high=mid-1;
+    }
+
+    printf("Element Not Found");
+}
+</pre>
+                    </li>
+
+                    <li>
+                        <b>8. Difference between Stack and Queue</b>
+
+                        <p><b>Answer:</b></p>
+
+                        <table border="1" cellpadding="6">
+                            <tr>
+                                <th>Stack</th>
+                                <th>Queue</th>
+                            </tr>
+
+                            <tr>
+                                <td>LIFO (Last In First Out)</td>
+                                <td>FIFO (First In First Out)</td>
+                            </tr>
+
+                            <tr>
+                                <td>Operations: push, pop</td>
+                                <td>Operations: enqueue, dequeue</td>
+                            </tr>
+
+                            <tr>
+                                <td>Example: function calls</td>
+                                <td>Example: printer queue</td>
+                            </tr>
+                        </table>
+
+                    </li>
+
+                    <li>
+                        <b>9. What is Time Complexity (Big O)?</b>
+
+                        <p><b>Answer:</b> Time complexity measures how the running time of an algorithm grows with input
+                            size.</p>
+
+                        Examples:
+
+                        <ul>
+                            <li>O(1) → Constant time</li>
+                            <li>O(n) → Linear time</li>
+                            <li>O(log n) → Logarithmic time</li>
+                            <li>O(n²) → Quadratic time</li>
+                        </ul>
+
+                    </li>
+
+                    <li>
+                        <b>10. What is Dynamic Programming?</b>
+
+                        <p><b>Answer:</b> Dynamic Programming is an optimization technique used to solve problems by
+                            storing previously computed results.</p>
+
+                        Example problems:
+
+                        <ul>
+                            <li>Fibonacci Series</li>
+                            <li>Knapsack Problem</li>
+                            <li>Longest Common Subsequence</li>
+                        </ul>
+
+                    </li>
+
+                </ol>
+
+                <hr>
+
+                <h2>Company Interview Questions</h2>
+
+                <p>Practice real company interview questions:</p>
+
+                <ul>
+
+                    <li>
+                        Google Interview Questions
+                        <a href="https://www.geeksforgeeks.org/google-interview-preparation/" target="_blank">
+                            Open Google Questions
+                        </a>
+                    </li>
+
+                    <li>
+                        Amazon Interview Questions
+                        <a href="https://www.geeksforgeeks.org/amazon-interview-preparation/" target="_blank">
+                            Open Amazon Questions
+                        </a>
+                    </li>
+
+                    <li>
+                        Microsoft Interview Questions
+                        <a href="https://www.geeksforgeeks.org/microsoft-interview-preparation/" target="_blank">
+                            Open Microsoft Questions
+                        </a>
+                    </li>
+
+                    <li>
+                        TCS Interview Questions
+                        <a href="https://www.geeksforgeeks.org/tcs-interview-questions/" target="_blank">
+                            Open TCS Questions
+                        </a>
+                    </li>
+
+                    <li>
+                        Infosys Interview Questions
+                        <a href="https://www.geeksforgeeks.org/infosys-interview-questions/" target="_blank">
+                            Open Infosys Questions
+                        </a>
+                    </li>
+
+                    <li>
+                        Wipro Interview Questions
+                        <a href="https://www.geeksforgeeks.org/wipro-interview-questions/" target="_blank">
+                            Open Wipro Questions
+                        </a>
+                    </li>
+
+                </ul>
+
+            </section>
+            <!-- GATE -->
+            <!-- GATE -->
+            <section id="gate" class="content-section">
+                <h2>Important GATE Programs (with Code + Video)</h2>
+
+                <!-- PROGRAM 1 -->
+                <h3>1. Factorial using Recursion (C)</h3>
+                <pre>
+#include &lt;stdio.h&gt;
+
+int fact(int n) {
+    if(n == 0) return 1;
+    return n * fact(n - 1);
+}
+
+int main() {
+    int n = 5;
+    printf("Factorial = %d", fact(n));
+    return 0;
+}
+    </pre>
+
+                <iframe width="100%" height="300" src="https://www.youtube.com/embed/Mv9NEXX1VHc" allowfullscreen>
+                </iframe>
+
+                <hr>
+
+                <!-- PROGRAM 2 -->
+                <h3>2. Fibonacci Series (C)</h3>
+                <pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int a = 0, b = 1, next, i;
+    for(i = 0; i &lt; 10; i++) {
+        printf("%d ", a);
+        next = a + b;
+        a = b;
+        b = next;
+    }
+    return 0;
+}
+    </pre>
+
+                <iframe width="100%" height="300" src="https://www.youtube.com/embed/w4W6yya1PIc" allowfullscreen>
+                </iframe>
+                <hr>
+
+                <!-- PROGRAM 3 -->
+                <h3>3. Binary Search (C)</h3>
+                <pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    int arr[] = {1,2,3,4,5,6,7};
+    int low = 0, high = 6, mid, key = 4;
+
+    while(low &lt;= high) {
+        mid = (low + high) / 2;
+        if(arr[mid] == key) {
+            printf("Found");
+            return 0;
+        }
+        else if(arr[mid] &lt; key) low = mid + 1;
+        else high = mid - 1;
+    }
+    printf("Not Found");
+}
+    </pre>
+
+                <iframe width="100%" height="300" src="https://www.youtube.com/embed/P3YID7liBug" allowfullscreen>
+                </iframe>
+
+                <hr>
+
+                <!-- PROGRAM 4 -->
+                <h3>4. Stack Implementation</h3>
+                <pre>
+#include &lt;stdio.h&gt;
+#define MAX 5
+
+int stack[MAX], top = -1;
+
+void push(int val) {
+    if(top == MAX-1) printf("Overflow\n");
+    else stack[++top] = val;
+}
+
+void pop() {
+    if(top == -1) printf("Underflow\n");
+    else top--;
+}
+    </pre>
+
+                <iframe width="100%" height="300" src="https://www.youtube.com/embed/F1F2imiOJfk" allowfullscreen>
+                </iframe>
+
+                <hr>
+
+                <!-- PROGRAM 5 -->
+                <h3>5. Queue Implementation</h3>
+                <pre>
+#include &lt;stdio.h&gt;
+#define MAX 5
+
+int queue[MAX], front = -1, rear = -1;
+
+void enqueue(int val) {
+    if(rear == MAX-1) printf("Full\n");
+    else {
+        if(front == -1) front = 0;
+        queue[++rear] = val;
+    }
+}
+
+void dequeue() {
+    if(front == -1) printf("Empty\n");
+    else front++;
+}
+    </pre>
+
+                <iframe width="100%" height="300" src="https://www.youtube.com/embed/XuCbpw6Bj1U" allowfullscreen>
+                </iframe>
+
+            </section>
+            <section id="doubts" class="content-section">
+
+                <h2>Ask Your Doubt</h2>
+
+                <textarea id="doubtText" placeholder="Enter your doubt here..." rows="5"></textarea>
+
+                <br><br>
+
+                <button onclick="submitDoubt()">Submit Doubt</button>
+
+                <p id="doubtMsg"></p>
+
+            </section>
+            <section id="adminDoubts" class="content-section">
+                <h2>Admin - Reply to Doubts</h2>
+
+                <div id="doubtList"></div> <!-- IMPORTANT -->
+            </section>
+
+        </main>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>© 2026 Smart Education Platform | Learn Smart Code Smart</p>
+        </footer>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script src="script.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
